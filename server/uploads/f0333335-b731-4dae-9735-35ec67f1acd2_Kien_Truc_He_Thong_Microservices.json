@@ -1,0 +1,13 @@
+{
+  "appName": "UniFiles Enterprise Core",
+  "architecture": "Microservices",
+  "database": "Supabase PostgreSQL",
+  "departments": [
+    "Kỹ Thuật",
+    "Kế Toán",
+    "Marketing",
+    "Nhân Sự"
+  ],
+  "apiEndpoints": 18,
+  "storageQuotaGB": 5
+}

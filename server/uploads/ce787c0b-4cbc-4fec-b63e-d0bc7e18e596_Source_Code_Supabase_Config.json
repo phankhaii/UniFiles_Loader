@@ -1,0 +1,17 @@
+{
+  "projectName": "UniFiles Enterprise",
+  "supabaseUrl": "https://ewikwopppdxsfzqtfhfr.supabase.co",
+  "database": "PostgreSQL",
+  "authMethod": "RBAC (Role Based Access Control)",
+  "roles": [
+    "admin",
+    "staff"
+  ],
+  "departments": [
+    "Ban Giám Đốc",
+    "Kỹ Thuật",
+    "Kế Toán",
+    "Marketing",
+    "Nhân Sự"
+  ]
+}

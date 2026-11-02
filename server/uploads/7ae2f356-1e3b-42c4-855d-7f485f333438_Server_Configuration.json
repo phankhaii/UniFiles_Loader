@@ -1,0 +1,12 @@
+{
+  "serverName": "UniFiles Local Server",
+  "version": "2.5.0",
+  "environment": "production-local",
+  "storageQuotaGB": 5,
+  "features": [
+    "Fast Upload",
+    "Real-time Quota",
+    "QR Code Share",
+    "Direct Streaming"
+  ]
+}
