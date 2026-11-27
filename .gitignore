@@ -21,3 +21,8 @@ server/uploads/chunks/
 !.vscode/extensions.json
 .idea/
 *.local
+
+.env
+server/.env
+client/.env
+node_modules/

@@ -1,5 +1,19 @@
 [
   {
+    "id": "376fd043-e6b6-4914-b1be-69630fd0528c",
+    "timestamp": "2026-11-27T13:38:11.696Z",
+    "action": "LOGIN",
+    "userEmail": "admin@unifiles.corp",
+    "userName": "Nguyễn Thành Nhân (CEO/Admin)",
+    "userRole": "admin",
+    "targetType": "auth",
+    "targetId": "",
+    "targetName": "admin@unifiles.corp",
+    "details": "Đăng nhập thành công (Quản trị viên)",
+    "ip": "::1",
+    "status": "success"
+  },
+  {
     "id": "7c907380-6bb3-461b-b8a2-189d8e1f7928",
     "timestamp": "2026-11-27T10:14:54.290Z",
     "action": "ADMIN_USER_UPDATE",

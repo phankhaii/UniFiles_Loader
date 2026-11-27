@@ -105,9 +105,6 @@ export default function UserLoginModal({ visible, onCancel, onLogin, availableUs
             required
             autoFocus
           />
-          <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 4 }}>
-            Yêu cầu nhập đúng mật khẩu để bảo vệ tài khoản (Mặc định: 123456)
-          </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>

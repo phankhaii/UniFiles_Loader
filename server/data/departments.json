@@ -1,0 +1,37 @@
+[
+  {
+    "id": "11111111-1111-1111-1111-111111111101",
+    "name": "Ban Giám Đốc",
+    "code": "BGD",
+    "description": "Ban điều hành và quản trị chiến lược công ty",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "11111111-1111-1111-1111-111111111102",
+    "name": "Kỹ Thuật",
+    "code": "TECH",
+    "description": "Phát triển phần mềm, hạ tầng kỹ thuật và công nghệ",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "11111111-1111-1111-1111-111111111103",
+    "name": "Kế Toán",
+    "code": "ACC",
+    "description": "Quản lý tài chính, hạch toán ngân sách và kế toán doanh nghiệp",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "11111111-1111-1111-1111-111111111104",
+    "name": "Marketing",
+    "code": "MKT",
+    "description": "Truyền thông thương hiệu, tiếp thị số và phát triển thị trường",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "11111111-1111-1111-1111-111111111105",
+    "name": "Nhân Sự",
+    "code": "HR",
+    "description": "Tuyển dụng, đào tạo, quản lý nhân tài và chế độ đãi ngộ",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  }
+]
