@@ -1,0 +1,17 @@
+[
+  {
+    "id": "7b96832c-b92a-4b54-9bb1-1cf5c567c209",
+    "fileId": "d748c6fb-41ee-48e1-a184-48a9ce838d87",
+    "token": "928adb9f2bda",
+    "visibility": "public",
+    "passwordHash": "dc4ce02627aaf13aabb88d611df3afa1:c49ac94ccbe4a4d26c11ea2c5c4ea973f063fc9a0e635ee00da898c7452e7fda",
+    "hasPassword": true,
+    "maxDownloads": 3,
+    "downloadCount": 0,
+    "expiresAt": "2026-11-27T10:36:58.281Z",
+    "revoked": true,
+    "createdBy": "admin@unifiles.corp",
+    "createdByName": "Nguyễn Văn Quản Trị (CEO/Admin)",
+    "createdAt": "2026-11-27T09:36:58.320Z"
+  }
+]

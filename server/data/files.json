@@ -14,13 +14,36 @@
     "size": 45471,
     "tags": [
       "Kỹ Thuật",
-      "Cá nhân"
+      "Cá nhân",
+      "Marketing",
+      "Thiết kế",
+      "Truyền thông",
+      "JPG"
     ],
     "isFavorite": false,
     "shareToken": "fdad1b13",
     "downloadCount": 0,
     "createdAt": "2026-11-02T07:06:15.173Z",
-    "updatedAt": "2026-11-02T07:06:15.173Z"
+    "updatedAt": "2026-11-27T09:36:58.229Z",
+    "sha256": "dc91466e95b763b36fb4422234ae532ca71d534101e213276b32870de5822cc9",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "image",
+      "aiTopic": "Marketing & Thiết kế",
+      "suggestedDepartment": "Marketing",
+      "suggestedFolderType": "department",
+      "sensitivity": "Nội bộ",
+      "tags": [
+        "Marketing",
+        "Thiết kế",
+        "Truyền thông",
+        "JPG"
+      ],
+      "summary": "AI phân loại tệp JPG (nhẹ) vào nhóm \"Marketing & Thiết kế\". Phát hiện từ khóa ngữ nghĩa: photoshop. Đề xuất lưu tại phòng Marketing (Mức độ: Nội bộ).",
+      "confidence": 71,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.227Z"
+    }
   },
   {
     "id": "326af4c5-35f6-4863-b3a3-3cca0f2c79f0",
@@ -37,13 +60,36 @@
     "size": 214974,
     "tags": [
       "Kế Toán",
-      "Công ty"
+      "Công ty",
+      "Kỹ thuật",
+      "Hệ thống",
+      "Lập trình",
+      "PDF"
     ],
     "isFavorite": false,
     "shareToken": "082f0925",
     "downloadCount": 0,
     "createdAt": "2026-11-02T06:52:25.651Z",
-    "updatedAt": "2026-11-02T06:52:25.651Z"
+    "updatedAt": "2026-11-27T09:36:58.231Z",
+    "sha256": "84bb9f776804ccba17931c9967d917005acbab4cf877bb06c21c2ddd3a9a5bbc",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "document",
+      "aiTopic": "Kỹ thuật & Mã nguồn",
+      "suggestedDepartment": "Kỹ Thuật",
+      "suggestedFolderType": "department",
+      "sensitivity": "Nội bộ",
+      "tags": [
+        "Kỹ thuật",
+        "Hệ thống",
+        "Lập trình",
+        "PDF"
+      ],
+      "summary": "AI phân loại tệp PDF (nhẹ) vào nhóm \"Kỹ thuật & Mã nguồn\". Phát hiện từ khóa ngữ nghĩa: it, thuc tap, hoi dong. Đề xuất lưu tại phòng Kỹ Thuật (Mức độ: Nội bộ).",
+      "confidence": 98,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.230Z"
+    }
   },
   {
     "id": "dad22fe0-7eda-4d23-9956-ecbd8d687297",
@@ -60,13 +106,36 @@
     "size": 382624,
     "tags": [
       "Ban Giám Đốc",
-      "Cá nhân"
+      "Cá nhân",
+      "Học thuật",
+      "Đào tạo",
+      "Tài liệu",
+      "PDF"
     ],
     "isFavorite": false,
     "shareToken": "455284f4",
     "downloadCount": 0,
     "createdAt": "2026-11-02T06:50:54.145Z",
-    "updatedAt": "2026-11-02T06:50:54.145Z"
+    "updatedAt": "2026-11-27T09:36:58.233Z",
+    "sha256": "7fddc9b952ff6e7730314529dc44c5be9be8e900fb8fbfc2e559d2b2609ffaa2",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "document",
+      "aiTopic": "Học thuật & Tài liệu Đào tạo",
+      "suggestedDepartment": "Kỹ Thuật",
+      "suggestedFolderType": "personal",
+      "sensitivity": "Nội bộ",
+      "tags": [
+        "Học thuật",
+        "Đào tạo",
+        "Tài liệu",
+        "PDF"
+      ],
+      "summary": "AI phân loại tệp PDF (nhẹ) vào nhóm \"Học thuật & Tài liệu Đào tạo\". Phát hiện từ khóa ngữ nghĩa: chapter, oop, java. Đề xuất lưu tại phòng Kỹ Thuật (Mức độ: Nội bộ).",
+      "confidence": 98,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.232Z"
+    }
   },
   {
     "id": "e3fedad3-32a2-480b-b190-1421b9630e14",
@@ -83,13 +152,36 @@
     "size": 1834257,
     "tags": [
       "Kế Toán",
-      "Cá nhân"
+      "Cá nhân",
+      "Kỹ thuật",
+      "Hệ thống",
+      "Lập trình",
+      "PDF"
     ],
     "isFavorite": false,
     "shareToken": "72d2acb8",
     "downloadCount": 0,
     "createdAt": "2026-11-02T06:25:39.050Z",
-    "updatedAt": "2026-11-02T06:25:39.050Z"
+    "updatedAt": "2026-11-27T09:36:58.238Z",
+    "sha256": "819d7ab4fcf36688067b8758b11ecebc3b0004d63b04e176c30b94487492e2d4",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "document",
+      "aiTopic": "Kỹ thuật & Mã nguồn",
+      "suggestedDepartment": "Kỹ Thuật",
+      "suggestedFolderType": "department",
+      "sensitivity": "Nội bộ",
+      "tags": [
+        "Kỹ thuật",
+        "Hệ thống",
+        "Lập trình",
+        "PDF"
+      ],
+      "summary": "AI phân loại tệp PDF (dung lượng trung bình) vào nhóm \"Kỹ thuật & Mã nguồn\". Phát hiện từ khóa ngữ nghĩa: ltht, it. Đề xuất lưu tại phòng Kỹ Thuật (Mức độ: Nội bộ).",
+      "confidence": 89,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.234Z"
+    }
   },
   {
     "id": "f66156ee-4023-403a-a985-00d87174c68c",
@@ -106,13 +198,36 @@
     "size": 12275498,
     "tags": [
       "Ban Giám Đốc",
-      "Cá nhân"
+      "Cá nhân",
+      "Học thuật",
+      "Đào tạo",
+      "Tài liệu",
+      "PDF"
     ],
     "isFavorite": false,
     "shareToken": "c10e48a6",
     "downloadCount": 0,
     "createdAt": "2026-10-30T07:48:23.351Z",
-    "updatedAt": "2026-10-30T07:48:23.351Z"
+    "updatedAt": "2026-11-27T09:36:58.257Z",
+    "sha256": "7888fb1f9829806f5084a2f011e1966c3edfea48f50ee8872edcd6280ff8d120",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "document",
+      "aiTopic": "Học thuật & Tài liệu Đào tạo",
+      "suggestedDepartment": "Kỹ Thuật",
+      "suggestedFolderType": "personal",
+      "sensitivity": "Nội bộ",
+      "tags": [
+        "Học thuật",
+        "Đào tạo",
+        "Tài liệu",
+        "PDF"
+      ],
+      "summary": "AI phân loại tệp PDF (dung lượng lớn) vào nhóm \"Học thuật & Tài liệu Đào tạo\". Phát hiện từ khóa ngữ nghĩa: chapter. Đề xuất lưu tại phòng Kỹ Thuật (Mức độ: Nội bộ).",
+      "confidence": 80,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.239Z"
+    }
   },
   {
     "id": "8914d14d-0827-42b1-9315-5e3fd57b06ff",
@@ -129,13 +244,35 @@
     "size": 245000,
     "tags": [
       "Marketing",
-      "Phòng ban"
+      "Phòng ban",
+      "Thiết kế",
+      "Truyền thông",
+      "SVG"
     ],
     "isFavorite": true,
     "shareToken": "7801afed",
     "downloadCount": 3,
     "createdAt": "2026-10-30T07:47:42.787Z",
-    "updatedAt": "2026-10-30T07:47:42.792Z"
+    "updatedAt": "2026-11-27T09:36:58.258Z",
+    "sha256": "ff6bbf285f03d7c498b7e3bf30615c33269a5f3bec482dcb990cb5b468b80f7c",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "image",
+      "aiTopic": "Marketing & Thiết kế",
+      "suggestedDepartment": "Marketing",
+      "suggestedFolderType": "department",
+      "sensitivity": "Bảo mật",
+      "tags": [
+        "Marketing",
+        "Thiết kế",
+        "Truyền thông",
+        "SVG"
+      ],
+      "summary": "AI phân loại tệp SVG (nhẹ) vào nhóm \"Marketing & Thiết kế\". Phát hiện từ khóa ngữ nghĩa: banner, marketing, chien dich, truyen thong. Đề xuất lưu tại phòng Marketing (Mức độ: Bảo mật).",
+      "confidence": 98,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.258Z"
+    }
   },
   {
     "id": "0eaf0767-f6a4-498e-b8b1-1856a550273f",
@@ -152,13 +289,36 @@
     "size": 185000,
     "tags": [
       "Kỹ Thuật",
-      "Phòng ban"
+      "Phòng ban",
+      "Marketing",
+      "Thiết kế",
+      "Truyền thông",
+      "SVG"
     ],
     "isFavorite": false,
     "shareToken": "299d98e4",
     "downloadCount": 1,
     "createdAt": "2026-10-29T07:47:42.794Z",
-    "updatedAt": "2026-10-30T07:47:42.794Z"
+    "updatedAt": "2026-11-27T09:36:58.259Z",
+    "sha256": "575c63c1f57bf920355570b83ab2c6e6de1e1a0429fcfb53a59c4d9065466fff",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "image",
+      "aiTopic": "Marketing & Thiết kế",
+      "suggestedDepartment": "Marketing",
+      "suggestedFolderType": "department",
+      "sensitivity": "Bảo mật",
+      "tags": [
+        "Marketing",
+        "Thiết kế",
+        "Truyền thông",
+        "SVG"
+      ],
+      "summary": "AI phân loại tệp SVG (nhẹ) vào nhóm \"Marketing & Thiết kế\". Phát hiện từ khóa ngữ nghĩa: thiet ke. Đề xuất lưu tại phòng Marketing (Mức độ: Bảo mật).",
+      "confidence": 80,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.258Z"
+    }
   },
   {
     "id": "43bf251a-d2f7-4e95-9784-abc9d1ccdf19",
@@ -175,13 +335,36 @@
     "size": 195000,
     "tags": [
       "Ban Giám Đốc",
-      "Công ty"
+      "Công ty",
+      "Kỹ thuật",
+      "Hệ thống",
+      "Lập trình",
+      "SVG"
     ],
     "isFavorite": true,
     "shareToken": "852e3511",
     "downloadCount": 6,
     "createdAt": "2026-10-28T07:47:42.795Z",
-    "updatedAt": "2026-10-30T07:47:42.795Z"
+    "updatedAt": "2026-11-27T09:36:58.259Z",
+    "sha256": "0147b395d144224f1fa8ca369c64d8195979cc66e55d73b0d81616ddd0b0486c",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "image",
+      "aiTopic": "Kỹ thuật & Mã nguồn",
+      "suggestedDepartment": "Kỹ Thuật",
+      "suggestedFolderType": "department",
+      "sensitivity": "Bảo mật",
+      "tags": [
+        "Kỹ thuật",
+        "Hệ thống",
+        "Lập trình",
+        "SVG"
+      ],
+      "summary": "AI phân loại tệp SVG (nhẹ) vào nhóm \"Kỹ thuật & Mã nguồn\". Phát hiện từ khóa ngữ nghĩa: api, server, client, kien truc. Đề xuất lưu tại phòng Kỹ Thuật (Mức độ: Bảo mật).",
+      "confidence": 98,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.259Z"
+    }
   },
   {
     "id": "49f26a5f-3db1-43bd-a786-1b78d7aadea1",
@@ -198,13 +381,36 @@
     "size": 1420000,
     "tags": [
       "Ban Giám Đốc",
-      "Công ty"
+      "Công ty",
+      "Quy chế",
+      "Văn bản chung",
+      "Chính sách",
+      "PDF"
     ],
     "isFavorite": false,
     "shareToken": "c0e0a024",
     "downloadCount": 7,
     "createdAt": "2026-10-27T07:47:42.796Z",
-    "updatedAt": "2026-10-30T07:47:42.796Z"
+    "updatedAt": "2026-11-27T09:36:58.260Z",
+    "sha256": "7333a3c3088ac91d943b0607446be5bf65213bbbb2297663999a5f6b2d467afb",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "document",
+      "aiTopic": "Pháp lý & Quy chế Công ty",
+      "suggestedDepartment": "Ban Giám Đốc",
+      "suggestedFolderType": "public",
+      "sensitivity": "Bảo mật",
+      "tags": [
+        "Quy chế",
+        "Văn bản chung",
+        "Chính sách",
+        "PDF"
+      ],
+      "summary": "AI phân loại tệp PDF (dung lượng trung bình) vào nhóm \"Pháp lý & Quy chế Công ty\". Phát hiện từ khóa ngữ nghĩa: quy che, cong ty. Đề xuất lưu tại phòng Ban Giám Đốc (Mức độ: Bảo mật).",
+      "confidence": 89,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.260Z"
+    }
   },
   {
     "id": "8adfe145-b2aa-4ed8-921d-cab737a857ff",
@@ -221,13 +427,36 @@
     "size": 890000,
     "tags": [
       "Kế Toán",
-      "Phòng ban"
+      "Phòng ban",
+      "Tài chính",
+      "Kế toán",
+      "Báo cáo",
+      "XLSX"
     ],
     "isFavorite": false,
     "shareToken": "c1e85e11",
     "downloadCount": 4,
     "createdAt": "2026-10-26T07:47:42.798Z",
-    "updatedAt": "2026-10-30T07:47:42.798Z"
+    "updatedAt": "2026-11-27T09:36:58.261Z",
+    "sha256": "cb56e07ecfe0a15047fbf3b11725120e49616679b3c106359639738d33825f02",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "document",
+      "aiTopic": "Tài chính & Kế toán",
+      "suggestedDepartment": "Kế Toán",
+      "suggestedFolderType": "department",
+      "sensitivity": "Bảo mật",
+      "tags": [
+        "Tài chính",
+        "Kế toán",
+        "Báo cáo",
+        "XLSX"
+      ],
+      "summary": "AI phân loại tệp XLSX (nhẹ) vào nhóm \"Tài chính & Kế toán\". Phát hiện từ khóa ngữ nghĩa: bao cao tai chinh, tai chinh, ke toan, doanh thu. Đề xuất lưu tại phòng Kế Toán (Mức độ: Bảo mật).",
+      "confidence": 98,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.260Z"
+    }
   },
   {
     "id": "ce787c0b-4cbc-4fec-b63e-d0bc7e18e596",
@@ -244,13 +473,36 @@
     "size": 34000,
     "tags": [
       "Kỹ Thuật",
-      "Phòng ban"
+      "Phòng ban",
+      "Kỹ thuật",
+      "Hệ thống",
+      "Lập trình",
+      "JSON"
     ],
     "isFavorite": false,
     "shareToken": "c3761678",
     "downloadCount": 3,
     "createdAt": "2026-10-25T07:47:42.799Z",
-    "updatedAt": "2026-10-30T07:47:42.799Z"
+    "updatedAt": "2026-11-27T09:36:58.261Z",
+    "sha256": "0aea98d14a3d3f5c670b47bfa7aee0a879a9593e6dfcab5d387019db1a713733",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "code",
+      "aiTopic": "Kỹ thuật & Mã nguồn",
+      "suggestedDepartment": "Kỹ Thuật",
+      "suggestedFolderType": "department",
+      "sensitivity": "Nội bộ",
+      "tags": [
+        "Kỹ thuật",
+        "Hệ thống",
+        "Lập trình",
+        "JSON"
+      ],
+      "summary": "AI phân loại tệp JSON (nhẹ) vào nhóm \"Kỹ thuật & Mã nguồn\". Phát hiện từ khóa ngữ nghĩa: code, source, database, sql. Đề xuất lưu tại phòng Kỹ Thuật (Mức độ: Nội bộ).",
+      "confidence": 98,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.261Z"
+    }
   },
   {
     "id": "182acbd8-d620-4bc8-a836-5a60ad530f95",
@@ -267,12 +519,35 @@
     "size": 15000,
     "tags": [
       "Kỹ Thuật",
-      "Cá nhân"
+      "Cá nhân",
+      "Kỹ thuật",
+      "Hệ thống",
+      "Lập trình",
+      "TXT"
     ],
     "isFavorite": false,
     "shareToken": "99a4b57e",
     "downloadCount": 4,
     "createdAt": "2026-10-24T07:47:42.803Z",
-    "updatedAt": "2026-10-30T07:47:42.803Z"
+    "updatedAt": "2026-11-27T09:36:58.262Z",
+    "sha256": "5761da00d01855f6435c32f1036d4520cf81c6382877b91ed604dd032db0db62",
+    "integrityVerified": true,
+    "aiClassification": {
+      "category": "document",
+      "aiTopic": "Kỹ thuật & Mã nguồn",
+      "suggestedDepartment": "Kỹ Thuật",
+      "suggestedFolderType": "department",
+      "sensitivity": "Nội bộ",
+      "tags": [
+        "Kỹ thuật",
+        "Hệ thống",
+        "Lập trình",
+        "TXT"
+      ],
+      "summary": "AI phân loại tệp TXT (nhẹ) vào nhóm \"Kỹ thuật & Mã nguồn\". Phát hiện từ khóa ngữ nghĩa: dev. Đề xuất lưu tại phòng Kỹ Thuật (Mức độ: Nội bộ).",
+      "confidence": 80,
+      "engine": "UniFiles AI Semantic Engine v2",
+      "classifiedAt": "2026-11-27T09:36:58.262Z"
+    }
   }
 ]

@@ -7,9 +7,12 @@ import {
   ShareAltOutlined,
   MoreOutlined,
   EditOutlined,
-  DeleteOutlined
+  DeleteOutlined,
+  RobotOutlined,
+  FolderOpenOutlined,
+  SafetyCertificateOutlined
 } from '@ant-design/icons';
-import { Dropdown, Tooltip } from 'antd';
+import { Dropdown, Tooltip, Tag } from 'antd';
 import { formatBytes, formatDate, getCategoryInfo } from '../utils/fileHelpers';
 
 export default function FileCard({
@@ -20,6 +23,8 @@ export default function FileCard({
   onDownload,
   onShare,
   onRename,
+  onMove,
+  onAiClassify,
   onDelete,
   onToggleFavorite,
   canDelete = true
@@ -44,8 +49,20 @@ export default function FileCard({
     {
       key: 'share',
       icon: <ShareAltOutlined />,
-      label: 'Chia sẻ liên kết & QR',
+      label: 'Chia sẻ bảo mật & QR',
       onClick: () => onShare(file)
+    },
+    {
+      key: 'ai',
+      icon: <RobotOutlined style={{ color: '#7C3AED' }} />,
+      label: 'AI Phân loại & Tóm tắt',
+      onClick: () => onAiClassify && onAiClassify(file)
+    },
+    {
+      key: 'move',
+      icon: <FolderOpenOutlined />,
+      label: 'Di chuyển thư mục',
+      onClick: () => onMove && onMove(file)
     },
     {
       key: 'rename',
@@ -76,7 +93,7 @@ export default function FileCard({
         padding: 12,
         backgroundColor: '#FFFFFF',
         border: isSelected ? '2px solid #2563EB' : '1px solid #E2E8F0',
-        minHeight: 180,
+        minHeight: 195,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -87,21 +104,28 @@ export default function FileCard({
     >
       {/* Top row: Category tag & favorite & more */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-        <span
-          style={{
-            padding: '2px 8px',
-            borderRadius: 4,
-            backgroundColor: catInfo.bgColor,
-            color: catInfo.color,
-            fontSize: 11,
-            fontWeight: 600
-          }}
-        >
-          {catInfo.label}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
+          <span
+            style={{
+              padding: '2px 8px',
+              borderRadius: 4,
+              backgroundColor: catInfo.bgColor,
+              color: catInfo.color,
+              fontSize: 11,
+              fontWeight: 600,
+              flexShrink: 0
+            }}
+          >
+            {catInfo.label}
+          </span>
+          {file.sha256 && (
+            <Tooltip title={`SHA-256: ${file.sha256}`}>
+              <SafetyCertificateOutlined style={{ color: '#16A34A', fontSize: 13 }} />
+            </Tooltip>
+          )}
+        </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          {/* Star Favorite */}
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -121,7 +145,6 @@ export default function FileCard({
             {file.isFavorite ? <StarFilled style={{ fontSize: 15, color: '#EAB308' }} /> : <StarOutlined style={{ fontSize: 15 }} />}
           </button>
 
-          {/* More Menu */}
           <Dropdown menu={{ items: menuItems }} trigger={['click']} placement="bottomRight">
             <button
               onClick={(e) => e.stopPropagation()}
@@ -140,7 +163,7 @@ export default function FileCard({
         </div>
       </div>
 
-      {/* Middle: Clickable Thumbnail Preview -> Directly opens PreviewModal */}
+      {/* Thumbnail Preview */}
       <div
         onClick={(e) => {
           e.stopPropagation();
@@ -151,7 +174,7 @@ export default function FileCard({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          height: 100,
+          height: 96,
           backgroundColor: isImage ? '#0F172A' : '#F8FAFC',
           borderRadius: 8,
           marginBottom: 10,
@@ -169,24 +192,14 @@ export default function FileCard({
             style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 6 }}
           />
         ) : (
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 4
-            }}
-          >
-            <div style={{ fontSize: 32, color: catInfo.color }}>
-              {catInfo.icon}
-            </div>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+            <div style={{ fontSize: 32, color: catInfo.color }}>{catInfo.icon}</div>
             <span style={{ fontSize: 11, color: '#94A3B8' }}>Nhấp để xem trước</span>
           </div>
         )}
       </div>
 
-      {/* File Info */}
+      {/* File Info + AI Badge */}
       <div>
         <Tooltip title={file.name} placement="topLeft">
           <div
@@ -208,6 +221,16 @@ export default function FileCard({
             {file.name}
           </div>
         </Tooltip>
+
+        {file.aiClassification?.aiTopic && (
+          <div style={{ marginBottom: 4 }}>
+            <Tooltip title={file.aiClassification.summary}>
+              <Tag color="purple" style={{ fontSize: 10.5, margin: 0, maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                🤖 {file.aiClassification.aiTopic} ({file.aiClassification.confidence}%)
+              </Tag>
+            </Tooltip>
+          </div>
+        )}
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12, color: '#64748B' }}>
           <span>{formatBytes(file.size)}</span>
@@ -249,7 +272,27 @@ export default function FileCard({
           <span>Xem trước</span>
         </button>
 
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div style={{ display: 'flex', gap: 5 }}>
+          <Tooltip title="AI Phân loại">
+            <button
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onAiClassify) onAiClassify(file);
+            }}
+              style={{
+                border: 'none',
+                background: '#F5F3FF',
+                borderRadius: 6,
+                padding: '5px 8px',
+                cursor: 'pointer',
+                color: '#7C3AED',
+                fontSize: 12
+              }}
+            >
+              <RobotOutlined />
+            </button>
+          </Tooltip>
+
           <button
             onClick={(e) => {
               e.stopPropagation();

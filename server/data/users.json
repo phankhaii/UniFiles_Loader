@@ -1,0 +1,88 @@
+[
+  {
+    "id": "0ee959e0-e750-4966-9978-cc1bf707239d",
+    "username": "admin",
+    "email": "admin@unifiles.corp",
+    "name": "Nguyễn Thành Nhân (CEO/Admin)",
+    "role": "admin",
+    "department": "Ban Giám Đốc",
+    "avatar": "👑",
+    "quotaBytes": 21474836480,
+    "active": true,
+    "passwordHash": "3ea51be582a1afe4fb05f9cc3a597678:b9a7ae1017d98f2b9d2f5a9560434b75990ae61f6247b0361afa6fc1927ae31f",
+    "legacyPasswords": [
+      "admin",
+      "admin123",
+      "123456"
+    ],
+    "createdAt": "2026-11-27T09:36:57.997Z"
+  },
+  {
+    "id": "5973493f-baed-44a4-a238-00062a228598",
+    "username": "tech",
+    "email": "tech@unifiles.corp",
+    "name": "Trần Kỹ Thuật (Senior Dev)",
+    "role": "staff",
+    "department": "Kỹ Thuật",
+    "avatar": "💻",
+    "quotaBytes": 5368709120,
+    "active": true,
+    "passwordHash": "449cdacc556e218612edd12da889205d:130abd96e328b18b3cf0699edd3e983293c2916702ad0638a3f3433a70b44943",
+    "legacyPasswords": [
+      "tech123",
+      "123456"
+    ],
+    "createdAt": "2026-11-27T09:36:58.036Z"
+  },
+  {
+    "id": "d0d1654e-a821-4bd0-bb78-dc91c8df6b9d",
+    "username": "ketoan",
+    "email": "ketoan@unifiles.corp",
+    "name": "Lê Thị Kế Toán (Finance)",
+    "role": "staff",
+    "department": "Kế Toán",
+    "avatar": "📊",
+    "quotaBytes": 5368709120,
+    "active": true,
+    "passwordHash": "d871a2b8986973573fdedd84a26d3374:5be50a8b69bcc3e071c2bddfb9d77ec5dfa16deed5bc83655c2f3c43341ae345",
+    "legacyPasswords": [
+      "ketoan123",
+      "123456"
+    ],
+    "createdAt": "2026-11-27T09:36:58.074Z"
+  },
+  {
+    "id": "9a99dfc5-cd6b-4366-8b03-c20e8ef5137b",
+    "username": "marketing",
+    "email": "marketing@unifiles.corp",
+    "name": "Phạm Marketing (Lead Growth)",
+    "role": "staff",
+    "department": "Marketing",
+    "avatar": "🚀",
+    "quotaBytes": 5368709120,
+    "active": true,
+    "passwordHash": "5e3fd1afeb2bb36e33280f2e0aad3955:a9e15ebdc8a7a0dd019a0e9b335870b6d634c15574324e234cf5eaabdfda4437",
+    "legacyPasswords": [
+      "marketing123",
+      "123456"
+    ],
+    "createdAt": "2026-11-27T09:36:58.111Z"
+  },
+  {
+    "id": "a6645c90-e6cb-47f2-a545-358cb8b93e4b",
+    "username": "hr",
+    "email": "hr@unifiles.corp",
+    "name": "Hoàng Nhân Sự (HR Manager)",
+    "role": "staff",
+    "department": "Nhân Sự",
+    "avatar": "👥",
+    "quotaBytes": 5368709120,
+    "active": true,
+    "passwordHash": "661907dcdd2c52edc5b15129c42053c5:5f92c2a761dd46a3f418e2bc302dcb49d328bb1f265f5e7477d66776b7c3cb5e",
+    "legacyPasswords": [
+      "hr123",
+      "123456"
+    ],
+    "createdAt": "2026-11-27T09:36:58.150Z"
+  }
+]

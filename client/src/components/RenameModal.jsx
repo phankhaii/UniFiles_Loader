@@ -1,15 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Modal, Input } from 'antd';
 import { EditOutlined } from '@ant-design/icons';
 
 export default function RenameModal({ visible, file, onCancel, onConfirm }) {
-  const [newName, setNewName] = useState('');
-
-  useEffect(() => {
-    if (file) {
-      setNewName(file.name);
-    }
-  }, [file, visible]);
+  const [newName, setNewName] = useState(file?.name || '');
 
   const handleSubmit = (e) => {
     e.preventDefault();

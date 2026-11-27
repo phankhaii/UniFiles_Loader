@@ -1,54 +1,7 @@
 import React, { useState } from 'react';
-import { Card, Input, Button, message } from 'antd';
-import {
-  UserOutlined,
-  LockOutlined,
-  LoginOutlined
-} from '@ant-design/icons';
+import { Card, Input, message } from 'antd';
+import { LockOutlined, LoginOutlined, CrownOutlined } from '@ant-design/icons';
 import axios from 'axios';
-
-const FALLBACK_ACCOUNTS = [
-  {
-    email: 'admin@unifiles.corp',
-    name: 'Nguyễn Văn Quản Trị (CEO/Admin)',
-    role: 'admin',
-    department: 'Ban Giám Đốc',
-    avatar: '👑',
-    password: 'admin123'
-  },
-  {
-    email: 'tech@unifiles.corp',
-    name: 'Trần Kỹ Thuật (Senior Dev)',
-    role: 'staff',
-    department: 'Kỹ Thuật',
-    avatar: '💻',
-    password: 'tech123'
-  },
-  {
-    email: 'ketoan@unifiles.corp',
-    name: 'Lê Thị Kế Toán (Finance)',
-    role: 'staff',
-    department: 'Kế Toán',
-    avatar: '📊',
-    password: 'ketoan123'
-  },
-  {
-    email: 'marketing@unifiles.corp',
-    name: 'Phạm Marketing (Lead Growth)',
-    role: 'staff',
-    department: 'Marketing',
-    avatar: '🚀',
-    password: 'marketing123'
-  },
-  {
-    email: 'hr@unifiles.corp',
-    name: 'Hoàng Nhân Sự (HR Manager)',
-    role: 'staff',
-    department: 'Nhân Sự',
-    avatar: '👥',
-    password: 'hr123'
-  }
-];
 
 export default function LoginPage({ onLogin, availableUsers = [] }) {
   const [email, setEmail] = useState('');
@@ -71,45 +24,16 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
     try {
       const res = await axios.post('/api/auth/login', {
         email: cleanInput,
-        password: password
+        password
       });
 
       if (res.data?.success && res.data?.user) {
         message.success(res.data.message || 'Đăng nhập thành công');
-        onLogin(res.data.user);
+        onLogin(res.data.user, res.data.token);
         return;
       }
     } catch (err) {
-      // If server explicitly returned a message (e.g. 401 wrong password)
-      if (err.response?.status === 401 && err.response?.data?.message) {
-        message.error(err.response.data.message);
-        setLoading(false);
-        return;
-      }
-
-      // Fallback: If backend server hasn't been restarted or returned 404
-      const normalizedInput = cleanInput.toLowerCase();
-      const accountsList = availableUsers.length > 0 ? availableUsers : FALLBACK_ACCOUNTS;
-      const matched = accountsList.find(
-        (u) =>
-          u.email.toLowerCase() === normalizedInput ||
-          u.email.toLowerCase().split('@')[0] === normalizedInput
-      );
-
-      if (matched) {
-        const expectedPass = matched.password || '123456';
-        if (password === expectedPass || password === '123456') {
-          message.success(`Đăng nhập thành công với vai trò ${matched.name}`);
-          onLogin(matched);
-          return;
-        } else {
-          message.error('Mật khẩu không chính xác. Vui lòng thử lại!');
-          setLoading(false);
-          return;
-        }
-      }
-
-      message.error('Tài khoản không tồn tại trong hệ thống');
+      message.error(err.response?.data?.message || 'Đăng nhập thất bại. Kiểm tra lại tài khoản/mật khẩu!');
     } finally {
       setLoading(false);
     }
@@ -145,19 +69,11 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
         >
           <img src="/logo.svg" alt="UniFiles Logo" style={{ width: 36, height: 36 }} />
         </div>
-        <h1
-          style={{
-            fontSize: 24,
-            fontWeight: 700,
-            color: '#0F172A',
-            letterSpacing: '-0.3px',
-            margin: 0
-          }}
-        >
+        <h1 style={{ fontSize: 24, fontWeight: 700, color: '#0F172A', letterSpacing: '-0.3px', margin: 0 }}>
           UniFiles <span style={{ color: '#2563EB' }}>Loader</span>
         </h1>
         <p style={{ color: '#64748B', marginTop: 4, fontSize: 13.5, margin: 0 }}>
-          Hệ thống Quản lý & Lưu trữ Tập tin
+          Hệ thống Lưu trữ, Chia sẻ Tập trung & Phân loại AI
         </p>
       </div>
 
@@ -165,7 +81,7 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
       <Card
         style={{
           width: '100%',
-          maxWidth: 420,
+          maxWidth: 430,
           borderRadius: 12,
           boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)',
           border: '1px solid #E2E8F0',
@@ -177,7 +93,7 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
             Đăng nhập tài khoản
           </h2>
           <p style={{ fontSize: 13, color: '#64748B', marginTop: 4, margin: 0 }}>
-            Nhập thông tin tài khoản để truy cập hệ thống
+            Nhập tài khoản & mật khẩu (User hoặc Admin)
           </p>
         </div>
 
@@ -187,11 +103,11 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
               htmlFor="input-login-email"
               style={{ display: 'block', marginBottom: 6, fontSize: 13, fontWeight: 500, color: '#334155' }}
             >
-              Email / Tài khoản
+              Tài khoản / Email
             </label>
             <Input
               id="input-login-email"
-              placeholder="VD: admin@unifiles.corp"
+              placeholder="VD: admin hoặc tech@unifiles.corp"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               style={{ height: 42, borderRadius: 8 }}
@@ -209,6 +125,7 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
             </label>
             <Input.Password
               id="input-login-password"
+              prefix={<LockOutlined style={{ color: '#94A3B8' }} />}
               placeholder="Nhập mật khẩu..."
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -230,41 +147,50 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
           </button>
         </form>
 
-        {/* Quick fill email assistance (requires password) */}
-        {availableUsers && availableUsers.length > 0 && (
-          <div
-            style={{
-              marginTop: 20,
-              paddingTop: 14,
-              borderTop: '1px solid #F1F5F9'
-            }}
-          >
-            <div style={{ fontSize: 12, color: '#64748B', marginBottom: 8, textAlign: 'center' }}>
-              Gợi ý tài khoản (Mật khẩu mặc định: <b>123456</b>):
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
-              {availableUsers.map((u) => (
+        {/* Quick fill assistance */}
+        <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid #F1F5F9' }}>
+          <div style={{ fontSize: 12, color: '#64748B', marginBottom: 8, textAlign: 'center' }}>
+            Tài khoản Admin: <b>admin</b> / <b>admin</b> (hoặc <b>admin123</b>) • Staff: <b>123456</b>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
+            {(availableUsers.length > 0
+              ? availableUsers
+              : [
+                  { email: 'admin@unifiles.corp', role: 'admin' },
+                  { email: 'tech@unifiles.corp', role: 'staff' },
+                  { email: 'ketoan@unifiles.corp', role: 'staff' },
+                  { email: 'marketing@unifiles.corp', role: 'staff' },
+                  { email: 'hr@unifiles.corp', role: 'staff' }
+                ]
+            ).map((u) => {
+              const shortName = u.email.split('@')[0];
+              const isAdm = u.role === 'admin';
+              return (
                 <button
                   key={u.email}
                   type="button"
-                  onClick={() => setEmail(u.email)}
+                  onClick={() => setEmail(isAdm ? 'admin' : u.email)}
                   style={{
-                    border: '1px solid #E2E8F0',
-                    background: email === u.email ? '#EFF6FF' : '#F8FAFC',
-                    color: email === u.email ? '#2563EB' : '#475569',
+                    border: isAdm ? '1px solid #FECACA' : '1px solid #E2E8F0',
+                    background: email === (isAdm ? 'admin' : u.email) ? '#EFF6FF' : isAdm ? '#FEF2F2' : '#F8FAFC',
+                    color: isAdm ? '#DC2626' : email === u.email ? '#2563EB' : '#475569',
                     borderRadius: 6,
-                    padding: '3px 8px',
+                    padding: '4px 9px',
                     fontSize: 11.5,
+                    fontWeight: isAdm ? 600 : 400,
                     cursor: 'pointer',
-                    transition: 'all 120ms ease'
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4
                   }}
                 >
-                  {u.email.split('@')[0]}
+                  {isAdm && <CrownOutlined />}
+                  <span>{shortName}</span>
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
-        )}
+        </div>
       </Card>
     </div>
   );

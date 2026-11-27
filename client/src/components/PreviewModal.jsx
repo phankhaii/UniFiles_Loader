@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Modal, Tooltip } from 'antd';
+import { Modal, Tag } from 'antd';
 import {
   DownloadOutlined,
   ShareAltOutlined,
   EyeOutlined,
-  FileTextOutlined
+  RobotOutlined,
+  SafetyCertificateOutlined
 } from '@ant-design/icons';
 import { formatBytes, formatDate, getCategoryInfo } from '../utils/fileHelpers';
 import axios from 'axios';
 
 export default function PreviewModal({ visible, file, onCancel, onDownload, onShare }) {
-  const [textContent, setTextContent] = useState('');
-  const [loadingText, setLoadingText] = useState(false);
+  const [loadedState, setLoadedState] = useState({ id: null, content: '' });
 
   const isPdf =
     file &&
@@ -31,26 +31,33 @@ export default function PreviewModal({ visible, file, onCancel, onDownload, onSh
       file.name?.endsWith('.sql'));
 
   useEffect(() => {
-    if (visible && file && isCodeOrText) {
-      setLoadingText(true);
-      axios
-        .get(`/api/files/${file.id}/preview`, { responseType: 'text' })
-        .then((res) => {
-          setTextContent(res.data);
-        })
-        .catch(() => {
-          setTextContent('Không thể tải nội dung văn bản');
-        })
-        .finally(() => {
-          setLoadingText(false);
-        });
-    } else {
-      setTextContent('');
-    }
+    if (!visible || !file || !isCodeOrText) return;
+    let cancelled = false;
+    axios
+      .get(`/api/files/${file.id}/preview`, {
+        responseType: 'text',
+        transformResponse: [(data) => data]
+      })
+      .then((res) => {
+        if (!cancelled) {
+          const text = typeof res.data === 'string' ? res.data : JSON.stringify(res.data, null, 2);
+          setLoadedState({ id: file.id, content: text });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadedState({ id: file.id, content: 'Không thể tải nội dung văn bản' });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [visible, file, isCodeOrText]);
 
   if (!file) return null;
 
+  const loadingText = Boolean(visible && isCodeOrText && loadedState.id !== file.id);
+  const textContent = loadedState.id === file.id ? loadedState.content : '';
   const catInfo = getCategoryInfo(file.category);
   const previewUrl = `/api/files/${file.id}/preview`;
 
@@ -84,7 +91,6 @@ export default function PreviewModal({ visible, file, onCancel, onDownload, onSh
       }
     >
       <div style={{ marginTop: 14 }}>
-        {/* Main Preview Container */}
         <div
           style={{
             backgroundColor: isPdf ? '#FFFFFF' : '#0F172A',
@@ -110,22 +116,10 @@ export default function PreviewModal({ visible, file, onCancel, onDownload, onSh
             <img
               src={previewUrl}
               alt={file.name}
-              style={{
-                maxWidth: '100%',
-                maxHeight: 520,
-                objectFit: 'contain'
-              }}
+              style={{ maxWidth: '100%', maxHeight: 520, objectFit: 'contain' }}
             />
           ) : file.category === 'video' ? (
-            <video
-              src={previewUrl}
-              controls
-              style={{
-                maxWidth: '100%',
-                maxHeight: 520,
-                width: '100%'
-              }}
-            />
+            <video src={previewUrl} controls style={{ maxWidth: '100%', maxHeight: 520, width: '100%' }} />
           ) : file.category === 'audio' ? (
             <div style={{ padding: 48, textAlign: 'center', width: '100%', backgroundColor: '#F8FAFC' }}>
               <div style={{ color: '#0F172A', marginBottom: 16, fontSize: 16, fontWeight: 600 }}>
@@ -146,7 +140,7 @@ export default function PreviewModal({ visible, file, onCancel, onDownload, onSh
                 fontSize: 13,
                 lineHeight: 1.6,
                 whiteSpace: 'pre-wrap',
-                wordBreak: 'break-all'
+                wordBreak: 'break-word'
               }}
             >
               {loadingText ? 'Đang đọc nội dung tệp...' : textContent || '(Tệp trống)'}
@@ -154,9 +148,7 @@ export default function PreviewModal({ visible, file, onCancel, onDownload, onSh
           ) : (
             <div style={{ padding: 50, textAlign: 'center', color: '#94A3B8' }}>
               <div style={{ marginBottom: 12, fontSize: 36 }}>{catInfo.icon}</div>
-              <div style={{ fontSize: 16, color: '#F8FAFC', marginBottom: 6, fontWeight: 600 }}>
-                {file.name}
-              </div>
+              <div style={{ fontSize: 16, color: '#F8FAFC', marginBottom: 6, fontWeight: 600 }}>{file.name}</div>
               <div className="text-caption" style={{ color: '#94A3B8' }}>
                 Định dạng tệp này không hỗ trợ xem trực tiếp trên trình duyệt. Vui lòng tải về máy để mở.
               </div>
@@ -174,34 +166,25 @@ export default function PreviewModal({ visible, file, onCancel, onDownload, onSh
             marginBottom: 18
           }}
         >
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              gap: '12px 16px'
-            }}
-          >
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px 16px' }}>
             <div>
               <span className="text-caption" style={{ color: '#64748B' }}>Kích thước: </span>
               <span className="text-body-medium" style={{ color: '#0F172A', fontWeight: 600 }}>
                 {formatBytes(file.size)}
               </span>
             </div>
-
             <div>
               <span className="text-caption" style={{ color: '#64748B' }}>Định dạng (MIME): </span>
               <span className="text-body-medium" style={{ color: '#0F172A', fontWeight: 500 }}>
                 {file.mimetype || 'application/octet-stream'}
               </span>
             </div>
-
             <div>
               <span className="text-caption" style={{ color: '#64748B' }}>Ngày tạo / tải lên: </span>
               <span className="text-body-medium" style={{ color: '#0F172A', fontWeight: 500 }}>
                 {formatDate(file.createdAt)}
               </span>
             </div>
-
             <div>
               <span className="text-caption" style={{ color: '#64748B' }}>Lượt tải về: </span>
               <span className="text-body-medium" style={{ color: '#0F172A', fontWeight: 600 }}>
@@ -209,9 +192,23 @@ export default function PreviewModal({ visible, file, onCancel, onDownload, onSh
               </span>
             </div>
           </div>
+
+          {(file.aiClassification || file.sha256) && (
+            <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #E2E8F0', display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {file.aiClassification && (
+                <Tag icon={<RobotOutlined />} color="purple">
+                  {file.aiClassification.aiTopic} ({file.aiClassification.confidence}% • {file.aiClassification.sensitivity})
+                </Tag>
+              )}
+              {file.sha256 && (
+                <Tag icon={<SafetyCertificateOutlined />} color="green">
+                  SHA-256: {file.sha256.slice(0, 20)}...
+                </Tag>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* Modal Actions */}
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
           <button
             className="btn-secondary-custom"

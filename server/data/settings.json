@@ -1,0 +1,8 @@
+{
+  "downloadSpeedLimitKBps": 0,
+  "uploadSpeedLimitKBps": 0,
+  "rateLimitRequestsPerMin": 300,
+  "defaultQuotaGB": 5,
+  "aiAutoClassifyOnUpload": true,
+  "geminiApiKey": ""
+}

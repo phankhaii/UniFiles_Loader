@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Modal, Input, Select, message } from 'antd';
-import { UserOutlined, LockOutlined, LoginOutlined } from '@ant-design/icons';
+import { LoginOutlined } from '@ant-design/icons';
 import axios from 'axios';
 
 export default function UserLoginModal({ visible, onCancel, onLogin, availableUsers = [] }) {
@@ -29,7 +29,7 @@ export default function UserLoginModal({ visible, onCancel, onLogin, availableUs
       });
 
       if (res.data?.success && res.data?.user) {
-        onLogin(res.data.user);
+        onLogin(res.data.user, res.data.token);
         setPassword('');
         onCancel();
         return;

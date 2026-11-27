@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fld-public-policies",
+    "name": "Quy chế & Biểu mẫu",
+    "parentId": null,
+    "folderType": "public",
+    "department": "Ban Giám Đốc",
+    "ownerEmail": "admin@unifiles.corp",
+    "createdAt": "2026-11-27T09:36:58.267Z",
+    "updatedAt": "2026-11-27T09:36:58.267Z"
+  },
+  {
+    "id": "fld-dept-tech-docs",
+    "name": "Tài liệu Kiến trúc & API",
+    "parentId": null,
+    "folderType": "department",
+    "department": "Kỹ Thuật",
+    "ownerEmail": "tech@unifiles.corp",
+    "createdAt": "2026-11-27T09:36:58.267Z",
+    "updatedAt": "2026-11-27T09:36:58.267Z"
+  },
+  {
+    "id": "fld-dept-finance-reports",
+    "name": "Báo cáo Tài chính 2026",
+    "parentId": null,
+    "folderType": "department",
+    "department": "Kế Toán",
+    "ownerEmail": "ketoan@unifiles.corp",
+    "createdAt": "2026-11-27T09:36:58.267Z",
+    "updatedAt": "2026-11-27T09:36:58.267Z"
+  }
+]

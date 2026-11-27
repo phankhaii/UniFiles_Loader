@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { CloudUploadOutlined, FileAddOutlined } from '@ant-design/icons';
+import { CloudUploadOutlined } from '@ant-design/icons';
 
 export default function DropzoneArea({ onFilesSelected, compact = false }) {
   const [isDragOver, setIsDragOver] = useState(false);
