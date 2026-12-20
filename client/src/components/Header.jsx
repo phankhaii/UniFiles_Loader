@@ -8,7 +8,8 @@ import {
   EyeOutlined,
   FilterOutlined,
   CrownOutlined,
-  WifiOutlined
+  WifiOutlined,
+  KeyOutlined
 } from '@ant-design/icons';
 import { Input, Select, Tooltip, Badge, Tag } from 'antd';
 
@@ -37,7 +38,8 @@ export default function Header({
   timeRangeFilter,
   onTimeRangeFilterChange,
   onOpenAdminPanel,
-  onOpenAdminLogin
+  onOpenAdminLogin,
+  onOpenChangePasswordModal
 }) {
   const [showFilters, setShowFilters] = useState(false);
 
@@ -136,6 +138,32 @@ export default function Header({
               </div>
             </div>
           </div>
+
+          {!isAdmin && (
+            <Tooltip title="Đổi mật khẩu tài khoản">
+              <button
+                id="btn-header-change-password"
+                onClick={onOpenChangePasswordModal}
+                style={{
+                  border: '1px solid #BFDBFE',
+                  background: '#EFF6FF',
+                  color: '#2563EB',
+                  borderRadius: 8,
+                  padding: '8px 10px',
+                  height: 38,
+                  cursor: 'pointer',
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 5
+                }}
+              >
+                <KeyOutlined />
+                <span>Đổi mật khẩu</span>
+              </button>
+            </Tooltip>
+          )}
 
           <Tooltip title="Đăng xuất khỏi hệ thống">
             <button

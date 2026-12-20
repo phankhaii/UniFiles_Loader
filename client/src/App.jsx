@@ -26,6 +26,7 @@ import DeleteConfirmModal from './components/DeleteConfirmModal';
 import UserLoginModal from './components/UserLoginModal';
 import LoginPage from './components/LoginPage';
 import AdminLoginModal from './components/AdminLoginModal';
+import ChangePasswordModal from './components/ChangePasswordModal';
 import AdminPanel from './components/AdminPanel';
 import MoveFileModal from './components/MoveFileModal';
 import ShareAccessPage from './components/ShareAccessPage';
@@ -74,6 +75,7 @@ export default function App() {
   const [availableUsers, setAvailableUsers] = useState([]);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [adminLoginModalOpen, setAdminLoginModalOpen] = useState(false);
+  const [changePasswordModalOpen, setChangePasswordModalOpen] = useState(false);
 
   const [activeView, setActiveView] = useState('drive');
   const [adminTab, setAdminTab] = useState('overview');
@@ -612,6 +614,7 @@ export default function App() {
             title={activeView === 'admin' ? 'Quản trị Hệ thống (Admin)' : getHeaderTitle()}
             currentUser={currentUser}
             onOpenLoginModal={() => setLoginModalOpen(true)}
+            onOpenChangePasswordModal={() => setChangePasswordModalOpen(true)}
             onLogout={handleLogout}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -920,6 +923,15 @@ export default function App() {
           onCancel={() => setAdminLoginModalOpen(false)}
           onSuccess={handleAdminAuthenticated}
         />
+
+        {currentUser?.role !== 'admin' && (
+          <ChangePasswordModal
+            visible={changePasswordModalOpen}
+            onCancel={() => setChangePasswordModalOpen(false)}
+            currentUser={currentUser}
+            authHeaders={authHeaders}
+          />
+        )}
 
         <Modal
           open={createFolderOpen}

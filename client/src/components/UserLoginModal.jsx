@@ -98,7 +98,6 @@ export default function UserLoginModal({ visible, onCancel, onLogin, availableUs
             Mật khẩu xác nhận
           </label>
           <Input.Password
-            placeholder="Nhập mật khẩu tài khoản này..."
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             style={{ height: 40, borderRadius: 8 }}

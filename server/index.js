@@ -247,7 +247,9 @@ function checkUserPassword(user, password) {
   if (!user || !password) return false;
   if (user.passwordHash && verifyPassword(password, user.passwordHash)) return true;
   if (Array.isArray(user.legacyPasswords) && user.legacyPasswords.includes(password)) return true;
-  if (password === '123456') return true;
+  if (!user.passwordHash && (!Array.isArray(user.legacyPasswords) || user.legacyPasswords.length === 0) && password === '123456') {
+    return true;
+  }
   return false;
 }
 
@@ -438,6 +440,68 @@ app.post('/api/auth/verify-password', (req, res) => {
     department: foundUser.department
   });
   res.json({ success: true, token, user: sanitizeUser(foundUser) });
+});
+
+app.post('/api/auth/change-password', (req, res) => {
+  const current = extractUser(req);
+  if (!current || !current.email) {
+    return res.status(401).json({ success: false, message: 'Vui lòng đăng nhập để đổi mật khẩu' });
+  }
+
+  const users = readUsers();
+  const idx = users.findIndex((u) => u.email.toLowerCase() === current.email.toLowerCase());
+  if (idx === -1) {
+    return res.status(404).json({ success: false, message: 'Không tìm thấy tài khoản' });
+  }
+
+  const user = users[idx];
+  if (user.active === false) {
+    return res.status(403).json({ success: false, message: 'Tài khoản đã bị khóa' });
+  }
+
+  if (user.role === 'admin') {
+    return res.status(403).json({
+      success: false,
+      message: 'Tài khoản Quản trị viên (Admin) không được phép đổi mật khẩu tại đây'
+    });
+  }
+
+  const { currentPassword, newPassword } = req.body;
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ success: false, message: 'Vui lòng nhập đầy đủ mật khẩu hiện tại và mật khẩu mới' });
+  }
+
+  if (typeof newPassword !== 'string' || newPassword.trim().length < 6) {
+    return res.status(400).json({ success: false, message: 'Mật khẩu mới phải có ít nhất 6 ký tự' });
+  }
+
+  if (!checkUserPassword(user, currentPassword)) {
+    return res.status(401).json({ success: false, message: 'Mật khẩu hiện tại không chính xác' });
+  }
+
+  if (currentPassword === newPassword.trim()) {
+    return res.status(400).json({ success: false, message: 'Mật khẩu mới phải khác mật khẩu hiện tại' });
+  }
+
+  users[idx].passwordHash = hashPassword(newPassword.trim());
+  users[idx].legacyPasswords = [];
+  users[idx].passwordChangedAt = new Date().toISOString();
+  writeUsers(users);
+
+  const log = addAuditLog({
+    action: 'CHANGE_PASSWORD',
+    userEmail: user.email,
+    userName: user.name,
+    userRole: user.role,
+    targetType: 'auth',
+    targetName: user.email,
+    details: 'Người dùng tự đổi mật khẩu tài khoản',
+    ip: getClientIp(req),
+    status: 'success'
+  });
+  broadcastEvent('AUDIT_LOG', log);
+
+  res.json({ success: true, message: 'Đổi mật khẩu thành công!' });
 });
 
 app.get('/api/supabase/status', async (req, res) => {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Modal, Input, Alert, message } from 'antd';
-import { CrownOutlined, LockOutlined, UserOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
+import { Modal, Input, message } from 'antd';
+import { CrownOutlined, LockOutlined, UserOutlined } from '@ant-design/icons';
 import axios from 'axios';
 
 export default function AdminLoginModal({ visible, onCancel, onSuccess }) {
@@ -76,18 +76,6 @@ export default function AdminLoginModal({ visible, onCancel, onSuccess }) {
       }
     >
       <div style={{ marginTop: 14 }}>
-        <Alert
-          type="info"
-          showIcon
-          icon={<SafetyCertificateOutlined />}
-          style={{ marginBottom: 16, borderRadius: 8 }}
-          message={
-            <span style={{ fontSize: 12.5 }}>
-              Tài khoản Admin: <b>admin</b> (hoặc <b>admin@unifiles.corp</b>) • Mật khẩu: <b>admin</b> hoặc <b>admin123</b>
-            </span>
-          }
-        />
-
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: 14 }}>
             <label style={{ display: 'block', marginBottom: 6, fontSize: 13, fontWeight: 600, color: '#334155' }}>
@@ -96,7 +84,6 @@ export default function AdminLoginModal({ visible, onCancel, onSuccess }) {
             <Input
               id="input-admin-username"
               prefix={<UserOutlined style={{ color: '#94A3B8' }} />}
-              placeholder="Nhập tài khoản admin (vd: admin)"
               value={account}
               onChange={(e) => setAccount(e.target.value)}
               style={{ height: 40, borderRadius: 8 }}
@@ -111,7 +98,6 @@ export default function AdminLoginModal({ visible, onCancel, onSuccess }) {
             <Input.Password
               id="input-admin-password"
               prefix={<LockOutlined style={{ color: '#94A3B8' }} />}
-              placeholder="Nhập mật khẩu admin..."
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               style={{ height: 40, borderRadius: 8 }}

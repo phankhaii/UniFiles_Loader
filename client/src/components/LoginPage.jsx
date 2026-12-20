@@ -107,7 +107,6 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
             </label>
             <Input
               id="input-login-email"
-              placeholder="VD: admin hoặc tech@unifiles.corp"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               style={{ height: 42, borderRadius: 8 }}
@@ -126,7 +125,6 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
             <Input.Password
               id="input-login-password"
               prefix={<LockOutlined style={{ color: '#94A3B8' }} />}
-              placeholder="Nhập mật khẩu..."
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               style={{ height: 42, borderRadius: 8 }}
@@ -149,9 +147,6 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
 
         {/* Quick fill assistance */}
         <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid #F1F5F9' }}>
-          <div style={{ fontSize: 12, color: '#64748B', marginBottom: 8, textAlign: 'center' }}>
-            Tài khoản Admin: <b>admin</b> / <b>admin</b> (hoặc <b>admin123</b>) • Staff: <b>123456</b>
-          </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
             {(availableUsers.length > 0
               ? availableUsers

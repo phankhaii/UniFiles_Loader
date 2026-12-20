@@ -131,7 +131,6 @@ export default function ShareAccessPage({ token, onBackHome }) {
                 />
                 <div style={{ display: 'flex', gap: 8 }}>
                   <Input.Password
-                    placeholder="Nhập mật khẩu để mở khóa tệp..."
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     style={{ height: 40 }}
