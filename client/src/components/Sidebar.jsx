@@ -138,7 +138,7 @@ export default function Sidebar({
             }}
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <CrownOutlined /> Menu Quản trị (Admin)
+              <CrownOutlined /> Menu Quản trị
             </span>
           </div>
 

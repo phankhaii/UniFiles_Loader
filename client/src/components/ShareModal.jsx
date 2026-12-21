@@ -150,7 +150,7 @@ export default function ShareModal({ visible, file, authHeaders = {}, onCancel }
             </div>
             <div>
               <label style={{ fontSize: 12, color: '#475569', display: 'block', marginBottom: 4 }}>
-                <LockOutlined /> Mật khẩu bảo vệ (tùy chọn)
+                <LockOutlined /> Mật khẩu bảo vệ
               </label>
               <Input.Password
                 placeholder="Để trống nếu không đặt"

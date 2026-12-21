@@ -48,7 +48,7 @@ export default function MoveFileModal({ visible, file, folders = [], currentUser
             }}
             style={{ display: 'flex', flexDirection: 'column', gap: 6 }}
           >
-            <Radio value="personal">👤 Thư mục cá nhân (My Drive)</Radio>
+            <Radio value="personal">👤 Thư mục cá nhân</Radio>
             <Radio value="department">🏢 Thư mục phòng ban</Radio>
             <Radio value="public">🌐 Tài liệu chung toàn công ty</Radio>
           </Radio.Group>
@@ -73,14 +73,14 @@ export default function MoveFileModal({ visible, file, folders = [], currentUser
 
         <div>
           <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6 }}>
-            2. Thư mục con (tùy chọn):
+            2. Thư mục con:
           </label>
           <Select
             value={folderId || 'root'}
             onChange={(v) => setFolderId(v === 'root' ? null : v)}
             style={{ width: '100%' }}
             options={[
-              { value: 'root', label: '📂 Thư mục gốc (Root)' },
+              { value: 'root', label: '📂 Thư mục gốc' },
               ...matchingFolders.map((f) => ({ value: f.id, label: `📁 ${f.name}` }))
             ]}
           />

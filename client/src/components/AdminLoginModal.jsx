@@ -66,7 +66,7 @@ export default function AdminLoginModal({ visible, onCancel, onSuccess }) {
           </div>
           <div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#0F172A' }}>
-              Đăng nhập Quản trị viên (Admin)
+              Đăng nhập Quản trị viên
             </div>
           </div>
         </div>

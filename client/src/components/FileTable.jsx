@@ -127,7 +127,7 @@ export default function FileTable({
         let color = '#475569';
 
         if (folderType === 'personal') {
-          label = 'Cá nhân (My Drive)';
+          label = 'Cá nhân';
           bg = '#EFF6FF';
           color = '#2563EB';
         } else if (folderType === 'department') {

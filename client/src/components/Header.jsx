@@ -197,7 +197,7 @@ export default function Header({
           />
 
           {/* Advanced Filter Toggle */}
-          <Tooltip title="Bộ lọc nâng cao (Định dạng, Kích thước, Thời gian)">
+          <Tooltip title="Bộ lọc nâng cao">
             <Badge dot={hasActiveAdvFilter}>
               <button
                 onClick={() => setShowFilters(!showFilters)}

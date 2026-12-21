@@ -528,9 +528,9 @@ export default function App() {
   const getHeaderTitle = () => {
     if (selectedAiTopic !== 'all') return `AI Chủ đề: ${selectedAiTopic}`;
     if (isFavoriteFilter) return 'Tập tin yêu thích';
-    if (currentFolderType === 'personal') return 'Thư mục cá nhân (My Drive)';
+    if (currentFolderType === 'personal') return 'Thư mục cá nhân';
     if (currentFolderType === 'department') return `Thư mục Phòng ${selectedDepartment}`;
-    if (currentFolderType === 'public') return 'Tài liệu toàn công ty (Public)';
+    if (currentFolderType === 'public') return 'Tài liệu toàn công ty';
     switch (selectedCategory) {
       case 'document': return 'Tài liệu văn phòng';
       case 'image': return 'Thư viện hình ảnh';
@@ -611,7 +611,7 @@ export default function App() {
 
         <main style={{ flex: 1, padding: 24, overflowY: 'auto', height: '100vh', boxSizing: 'border-box' }}>
           <Header
-            title={activeView === 'admin' ? 'Quản trị Hệ thống (Admin)' : getHeaderTitle()}
+            title={activeView === 'admin' ? 'Quản trị Hệ thống' : getHeaderTitle()}
             currentUser={currentUser}
             onOpenLoginModal={() => setLoginModalOpen(true)}
             onOpenChangePasswordModal={() => setChangePasswordModalOpen(true)}

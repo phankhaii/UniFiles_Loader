@@ -677,7 +677,7 @@ export default function AdminPanel({
 
                   <div>
                     <label style={{ display: 'block', fontWeight: 600, marginBottom: 6 }}>
-                      <KeyOutlined /> Google Gemini API Key (Tùy chọn nâng cao)
+                      <KeyOutlined /> Google Gemini API Key
                     </label>
                     <Input.Password
                       placeholder="Để trống sẽ dùng UniFiles AI Semantic Engine tích hợp sẵn"
@@ -704,7 +704,7 @@ export default function AdminPanel({
               <Card
                 size="small"
                 style={{ borderRadius: 12 }}
-                title="Nhật ký Hệ thống & Audit Security (Real-time)"
+                title="Nhật ký Hệ thống & Audit Security"
                 extra={
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <Input
@@ -811,12 +811,6 @@ export default function AdminPanel({
                   </div>
                 }
               >
-                <Alert
-                  type="info"
-                  showIcon
-                  style={{ marginBottom: 14, borderRadius: 8 }}
-                  message="AI Engine tự động đọc tên tệp, phần mở rộng, trích xuất nội dung văn bản/PDF để phân loại chủ đề, mức độ bảo mật, gán thẻ thông minh và kiểm tra mã băm toàn vẹn SHA-256."
-                />
                 <Table
                   dataSource={files}
                   rowKey="id"
@@ -826,24 +820,32 @@ export default function AdminPanel({
                     {
                       title: 'Tên tệp & SHA-256',
                       key: 'name',
-                      render: (_, f) => (
-                        <div>
-                          <div style={{ fontWeight: 600, color: '#0F172A' }}>{f.name}</div>
-                          <div style={{ fontSize: 11, color: '#64748B', fontFamily: 'monospace' }}>
-                            {f.sha256 ? (
-                              <span style={{ color: '#16A34A' }}>
-                                <SafetyCertificateOutlined /> SHA-256: {f.sha256.slice(0, 16)}...
-                              </span>
-                            ) : (
-                              'Chưa tính SHA-256'
-                            )}
+                      width: 220,
+                      render: (_, f) => {
+                        const displayName =
+                          f.name && f.name.length > 24 ? `${f.name.slice(0, 24)}...` : f.name;
+                        return (
+                          <div>
+                            <Tooltip title={f.name}>
+                              <div style={{ fontWeight: 600, color: '#0F172A' }}>{displayName}</div>
+                            </Tooltip>
+                            <div style={{ fontSize: 11, color: '#64748B', fontFamily: 'monospace' }}>
+                              {f.sha256 ? (
+                                <span style={{ color: '#16A34A' }}>
+                                  <SafetyCertificateOutlined /> SHA-256: {f.sha256.slice(0, 16)}...
+                                </span>
+                              ) : (
+                                'Chưa tính SHA-256'
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      )
+                        );
+                      }
                     },
                     {
                       title: 'Chủ đề AI & Độ tin cậy',
                       key: 'topic',
+                      width: 200,
                       render: (_, f) =>
                         f.aiClassification ? (
                           <div>
@@ -857,6 +859,7 @@ export default function AdminPanel({
                     {
                       title: 'Độ bảo mật',
                       key: 'sens',
+                      width: 100,
                       render: (_, f) => {
                         const s = f.aiClassification?.sensitivity;
                         if (!s) return '--';
@@ -867,6 +870,8 @@ export default function AdminPanel({
                     {
                       title: 'Phòng ban hiện tại / Đề xuất AI',
                       key: 'dept',
+                      width: 250,
+                      onHeaderCell: () => ({ style: { whiteSpace: 'nowrap' } }),
                       render: (_, f) => (
                         <div style={{ fontSize: 12 }}>
                           <div>Hiện tại: <b>{f.department}</b></div>
@@ -879,7 +884,7 @@ export default function AdminPanel({
                     {
                       title: 'Tóm tắt AI',
                       key: 'summary',
-                      width: 280,
+                      width: 370,
                       render: (_, f) => (
                         <span style={{ fontSize: 12, color: '#475569' }}>
                           {f.aiClassification?.summary || 'Nhấn Quét AI để tạo tóm tắt nội dung'}
@@ -930,7 +935,7 @@ export default function AdminPanel({
                 style={{ width: '100%' }}
                 options={[
                   { value: 'staff', label: 'Nhân viên (Staff)' },
-                  { value: 'admin', label: 'Quản trị viên (Admin)' }
+                  { value: 'admin', label: 'Quản trị viên' }
                 ]}
               />
             </div>

@@ -72,7 +72,7 @@ export default function UploadModal({
           <CloudUploadOutlined style={{ color: '#2563EB', fontSize: 22 }} />
           <div>
             <span className="text-h2" style={{ margin: 0 }}>
-              Tải tập tin lên Server (Chunked + SHA-256 + AI)
+              Tải tập tin lên Server
             </span>
           </div>
         </div>
@@ -100,13 +100,13 @@ export default function UploadModal({
             style={{ display: 'flex', flexDirection: 'column', gap: 6, width: '100%' }}
           >
             <Radio value="personal">
-              <span style={{ fontSize: 13 }}>📁 <b>Thư mục cá nhân (My Drive)</b></span>
+              <span style={{ fontSize: 13 }}>📁 <b>Thư mục cá nhân</b></span>
             </Radio>
             <Radio value="department">
               <span style={{ fontSize: 13 }}>🏢 <b>Thư mục phòng ban ({targetDepartment})</b></span>
             </Radio>
             <Radio value="public">
-              <span style={{ fontSize: 13 }}>🌐 <b>Tài liệu chung toàn công ty (Public)</b></span>
+              <span style={{ fontSize: 13 }}>🌐 <b>Tài liệu chung toàn công ty</b></span>
             </Radio>
           </Radio.Group>
 
@@ -127,7 +127,7 @@ export default function UploadModal({
               value={targetFolderId || 'root'}
               onChange={(v) => setTargetFolderId(v === 'root' ? null : v)}
               options={[
-                { value: 'root', label: '📂 Thư mục gốc (Root)' },
+                { value: 'root', label: '📂 Thư mục gốc' },
                 ...matchingFolders.map((f) => ({ value: f.id, label: `📁 ${f.name}` }))
               ]}
               style={{ flex: 1, minWidth: 200 }}
