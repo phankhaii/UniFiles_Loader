@@ -68,18 +68,11 @@ export default function DropzoneArea({ onFilesSelected, compact = false }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          margin: '0 auto 14px auto',
+          margin: '0 auto',
           transition: 'all 200ms cubic-bezier(0.4, 0, 0.2, 1)'
         }}
       >
         <CloudUploadOutlined style={{ fontSize: 26, color: isDragOver ? '#2563EB' : '#475569' }} />
-      </div>
-
-      <div style={{ fontSize: 16, fontWeight: 600, color: '#0F172A', marginBottom: 4 }}>
-        {isDragOver ? 'Thả các file vào đây ngay!' : 'Kéo & thả file vào đây để tải lên'}
-      </div>
-      <div className="text-caption" style={{ color: '#64748B' }}>
-        Hỗ trợ tài liệu, hình ảnh, video, âm thanh, file zip lên đến 1GB/file
       </div>
     </div>
   );

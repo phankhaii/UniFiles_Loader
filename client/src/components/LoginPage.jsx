@@ -92,9 +92,6 @@ export default function LoginPage({ onLogin, availableUsers = [] }) {
           <h2 style={{ fontSize: 18, fontWeight: 600, color: '#0F172A', margin: 0 }}>
             Đăng nhập tài khoản
           </h2>
-          <p style={{ fontSize: 13, color: '#64748B', marginTop: 4, margin: 0 }}>
-            Nhập tài khoản & mật khẩu (User hoặc Admin)
-          </p>
         </div>
 
         <form onSubmit={handleSubmit}>

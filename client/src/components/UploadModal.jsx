@@ -74,9 +74,6 @@ export default function UploadModal({
             <span className="text-h2" style={{ margin: 0 }}>
               Tải tập tin lên Server (Chunked + SHA-256 + AI)
             </span>
-            <div className="text-caption" style={{ color: '#64748B' }}>
-              Người thực hiện: <b>{currentUser?.name}</b> ({currentUser?.department})
-            </div>
           </div>
         </div>
       }
