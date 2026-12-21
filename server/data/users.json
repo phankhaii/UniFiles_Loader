@@ -21,18 +21,16 @@
     "id": "5973493f-baed-44a4-a238-00062a228598",
     "username": "tech",
     "email": "tech@unifiles.corp",
-    "name": "Trần Kỹ Thuật (Senior Dev)",
+    "name": "Phan Minh Khải (Senior Dev)",
     "role": "staff",
     "department": "Kỹ Thuật",
     "avatar": "💻",
     "quotaBytes": 5368709120,
     "active": true,
-    "passwordHash": "449cdacc556e218612edd12da889205d:130abd96e328b18b3cf0699edd3e983293c2916702ad0638a3f3433a70b44943",
-    "legacyPasswords": [
-      "tech123",
-      "123456"
-    ],
-    "createdAt": "2026-11-27T09:36:58.036Z"
+    "passwordHash": "3d14bf9cebbec4e6253bece676d8e294:754c20b264c8f6c26c7ba918845a4d769d102b77582b96dfffd21b2038befe8a",
+    "legacyPasswords": [],
+    "createdAt": "2026-11-27T09:36:58.036Z",
+    "passwordChangedAt": "2026-12-21T05:21:30.002Z"
   },
   {
     "id": "d0d1654e-a821-4bd0-bb78-dc91c8df6b9d",

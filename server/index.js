@@ -41,6 +41,7 @@ const {
 
 const { getBasicCategory, classifyFile } = require('./services/aiClassifier');
 const { initWebSocketServer, broadcastEvent, recordNetworkTraffic, getSystemMetrics } = require('./services/realtime');
+const { createSupabaseSync } = require('./services/supabaseSync');
 
 ensureDirs();
 
@@ -55,6 +56,7 @@ const SUPABASE_KEY = process.env.SUPABASE_KEY || 'sb_publishable_8ZocQBISHcCdjLe
 let supabase = null;
 let supabaseConnected = false;
 let supabaseTableExists = false;
+const sbSync = createSupabaseSync(() => supabase, () => supabaseTableExists);
 
 try {
   supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -65,10 +67,25 @@ try {
     if (!error) {
       supabaseTableExists = true;
       console.log('✅ Supabase: Bảng "files" đã sẵn sàng trên Cloud!');
+      sbSync.syncAllToSupabase({
+        departments: (() => {
+          try {
+            return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'departments.json'), 'utf8'));
+          } catch {
+            return [];
+          }
+        })(),
+        users: readUsers(),
+        folders: readFolders(),
+        files: readFiles(),
+        shares: readShares(),
+        logs: readLogs(),
+        settings: readSettings()
+      });
     } else {
       console.log('ℹ️ Supabase: Bảng "files" chưa được tạo trên Cloud. Sử dụng Local Storage Engine.');
     }
-  }).catch(() => {});
+  }).catch(() => { });
 } catch (e) {
   console.warn('⚠️ Lỗi khởi tạo Supabase:', e.message);
 }
@@ -487,6 +504,7 @@ app.post('/api/auth/change-password', (req, res) => {
   users[idx].legacyPasswords = [];
   users[idx].passwordChangedAt = new Date().toISOString();
   writeUsers(users);
+  sbSync.upsertUser(users[idx]);
 
   const log = addAuditLog({
     action: 'CHANGE_PASSWORD',
@@ -510,7 +528,7 @@ app.get('/api/supabase/status', async (req, res) => {
     try {
       const { error } = await supabase.from('files').select('id').limit(1);
       if (!error) tableReady = true;
-    } catch {}
+    } catch { }
   }
   res.json({
     connected: supabaseConnected,
@@ -519,6 +537,28 @@ app.get('/api/supabase/status', async (req, res) => {
     projectRef: 'ewikwopppdxsfzqtfhfr',
     message: tableReady ? 'Đã kết nối trực tiếp với Supabase Database' : 'Đã cấu hình Supabase Cloud (chạy song song Local Storage)'
   });
+});
+
+app.post('/api/supabase/sync', requireAdmin, async (req, res) => {
+  if (!supabase || !supabaseTableExists) {
+    return res.status(503).json({ error: 'Supabase chưa sẵn sàng trên Cloud' });
+  }
+  const summary = await sbSync.syncAllToSupabase({
+    departments: (() => {
+      try {
+        return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'departments.json'), 'utf8'));
+      } catch {
+        return [];
+      }
+    })(),
+    users: readUsers(),
+    folders: readFolders(),
+    files: readFiles(),
+    shares: readShares(),
+    logs: readLogs(),
+    settings: readSettings()
+  });
+  res.json({ message: 'Đã đồng bộ dữ liệu lên Supabase', summary });
 });
 
 // ==========================================
@@ -573,6 +613,7 @@ app.post('/api/folders', (req, res) => {
 
   folders.push(newFolder);
   writeFolders(folders);
+  sbSync.upsertFolder(newFolder);
 
   const log = addAuditLog({
     action: 'FOLDER_CREATE',
@@ -608,6 +649,7 @@ app.patch('/api/folders/:id', (req, res) => {
   folder.updatedAt = new Date().toISOString();
 
   writeFolders(folders);
+  sbSync.upsertFolder(folder);
   broadcastEvent('FOLDER_CHANGED', { action: 'update', folder });
   res.json(folder);
 });
@@ -637,17 +679,23 @@ app.delete('/api/folders/:id', (req, res) => {
 
   const remainingFolders = folders.filter((f) => !idsToDelete.has(f.id));
   writeFolders(remainingFolders);
+  sbSync.deleteFolders(Array.from(idsToDelete));
 
   // Move files inside deleted folders back to root (folderId: null) so no data is accidentally lost
   const files = readFiles();
   let modifiedFiles = false;
+  const updatedFiles = [];
   files.forEach((file) => {
     if (file.folderId && idsToDelete.has(file.folderId)) {
       file.folderId = target.parentId || null;
       modifiedFiles = true;
+      updatedFiles.push(file);
     }
   });
-  if (modifiedFiles) writeFiles(files);
+  if (modifiedFiles) {
+    writeFiles(files);
+    updatedFiles.forEach((f) => sbSync.upsertFile(f));
+  }
 
   const log = addAuditLog({
     action: 'FOLDER_DELETE',
@@ -893,7 +941,7 @@ async function finalizeFileRecord({
       const textSample = fs.readFileSync(filePath, 'utf8');
       snippet = textSample.slice(0, 160).replace(/\r?\n/g, ' ');
     }
-  } catch {}
+  } catch { }
 
   const settings = readSettings();
   let aiClassification = null;
@@ -949,23 +997,7 @@ async function finalizeFileRecord({
   currentDb.unshift(fileRecord);
   writeFiles(currentDb);
 
-  if (supabase && supabaseTableExists) {
-    supabase.from('files').insert([{
-      id: fileRecord.id,
-      name: fileRecord.name,
-      disk_filename: fileRecord.diskFilename,
-      mimetype: fileRecord.mimetype,
-      category: fileRecord.category,
-      size: fileRecord.size,
-      folder_type: fileRecord.folderType,
-      department: fileRecord.department,
-      uploader_email: fileRecord.uploaderEmail,
-      uploader_name: fileRecord.uploaderName,
-      uploader_role: fileRecord.uploaderRole,
-      tags: fileRecord.tags,
-      share_token: fileRecord.shareToken
-    }]).then(() => {}).catch(() => {});
-  }
+  sbSync.upsertFile(fileRecord);
 
   const log = addAuditLog({
     action: 'UPLOAD',
@@ -1010,7 +1042,7 @@ app.post('/api/upload', upload.array('files'), async (req, res) => {
   const incomingBytes = req.files.reduce((acc, f) => acc + (f.size || 0), 0);
   if (uploaderRole !== 'admin' && usedBytes + incomingBytes > quotaBytes) {
     req.files.forEach((f) => {
-      try { fs.unlinkSync(path.join(UPLOAD_DIR, f.filename)); } catch {}
+      try { fs.unlinkSync(path.join(UPLOAD_DIR, f.filename)); } catch { }
     });
     return res.status(413).json({ error: 'Vượt quá hạn mức dung lượng lưu trữ (Quota) được Admin cấp phát!' });
   }
@@ -1092,7 +1124,7 @@ app.post('/api/upload/init', (req, res) => {
             .sort((a, b) => a - b);
           return res.json({ uploadId: dirName, resumed: true, uploadedChunks });
         }
-      } catch {}
+      } catch { }
     }
   }
 
@@ -1199,7 +1231,7 @@ app.post('/api/upload/complete', async (req, res) => {
       const chunkPath = path.join(sessionDir, `chunk_${i}`);
       if (!fs.existsSync(chunkPath)) {
         writeStream.close();
-        try { fs.unlinkSync(finalPath); } catch {}
+        try { fs.unlinkSync(finalPath); } catch { }
         return res.status(400).json({ error: `Thiếu chunk #${i}, vui lòng tiếp tục (Resume) tải lên` });
       }
       await new Promise((resolve, reject) => {
@@ -1295,6 +1327,7 @@ function streamFileWithRangeAndThrottle(req, res, file, { inline = false, countD
     if (idx !== -1) {
       files[idx].downloadCount = (files[idx].downloadCount || 0) + 1;
       writeFiles(files);
+      sbSync.upsertFile(files[idx]);
     }
     const user = extractUser(req);
     const log = addAuditLog({
@@ -1348,6 +1381,7 @@ app.patch('/api/files/:id', (req, res) => {
 
   files[index].updatedAt = new Date().toISOString();
   writeFiles(files);
+  sbSync.upsertFile(files[index]);
 
   if (name !== undefined || folderId !== undefined || folderType !== undefined) {
     const log = addAuditLog({
@@ -1382,9 +1416,10 @@ app.delete('/api/files/:id', (req, res) => {
   const [removedFile] = files.splice(index, 1);
   const filePath = path.join(UPLOAD_DIR, removedFile.diskFilename);
   if (fs.existsSync(filePath)) {
-    try { fs.unlinkSync(filePath); } catch {}
+    try { fs.unlinkSync(filePath); } catch { }
   }
   writeFiles(files);
+  sbSync.deleteFile(removedFile.id);
 
   // Remove shares linked to deleted file
   const shares = readShares().filter((s) => s.fileId !== removedFile.id);
@@ -1446,6 +1481,7 @@ app.post('/api/files/:id/ai-classify', async (req, res) => {
   file.updatedAt = new Date().toISOString();
 
   writeFiles(files);
+  sbSync.upsertFile(file);
 
   const log = addAuditLog({
     action: 'AI_CLASSIFY',
@@ -1506,6 +1542,7 @@ app.post('/api/shares', (req, res) => {
   const shares = readShares();
   shares.unshift(shareRecord);
   writeShares(shares);
+  sbSync.upsertShare(shareRecord);
 
   const expUnix = expiresAt
     ? Math.floor(new Date(expiresAt).getTime() / 1000)
@@ -1561,6 +1598,7 @@ app.delete('/api/shares/:id', (req, res) => {
 
   share.revoked = true;
   writeShares(shares);
+  sbSync.upsertShare(share);
 
   const log = addAuditLog({
     action: 'SHARE_REVOKE',
@@ -1671,6 +1709,7 @@ app.get('/api/share/:token/download', (req, res) => {
   if (!req.headers.range) {
     shares[idx].downloadCount = (shares[idx].downloadCount || 0) + 1;
     writeShares(shares);
+    sbSync.upsertShare(shares[idx]);
   }
   streamFileWithRangeAndThrottle(req, res, file, { inline: false, countDownload: true });
 });
@@ -1793,6 +1832,7 @@ app.post('/api/admin/users', requireAdmin, (req, res) => {
 
   users.push(newUser);
   writeUsers(users);
+  sbSync.upsertUser(newUser);
 
   const log = addAuditLog({
     action: 'ADMIN_USER_CREATE',
@@ -1827,6 +1867,7 @@ app.patch('/api/admin/users/:id', requireAdmin, (req, res) => {
   }
 
   writeUsers(users);
+  sbSync.upsertUser(users[idx]);
 
   const log = addAuditLog({
     action: 'ADMIN_USER_UPDATE',
@@ -1853,6 +1894,7 @@ app.delete('/api/admin/users/:id', requireAdmin, (req, res) => {
   }
   const [removed] = users.splice(idx, 1);
   writeUsers(users);
+  sbSync.deleteUser(removed);
 
   const log = addAuditLog({
     action: 'ADMIN_USER_DELETE',
@@ -1897,6 +1939,7 @@ app.post('/api/admin/shares/:id/revoke', requireAdmin, (req, res) => {
 
   shares[idx].revoked = true;
   writeShares(shares);
+  sbSync.upsertShare(shares[idx]);
 
   const log = addAuditLog({
     action: 'ADMIN_SHARE_REVOKE',
@@ -1954,6 +1997,7 @@ app.patch('/api/admin/settings', requireAdmin, (req, res) => {
     geminiApiKey: req.body.geminiApiKey !== undefined ? String(req.body.geminiApiKey).trim() : current.geminiApiKey
   };
   writeSettings(updated);
+  sbSync.upsertSettings(updated);
 
   const log = addAuditLog({
     action: 'ADMIN_SETTINGS_UPDATE',
@@ -1992,7 +2036,7 @@ app.post('/api/admin/ai/classify-all', requireAdmin, async (req, res) => {
       try {
         file.sha256 = await computeFileSha256(filePath);
         file.integrityVerified = true;
-      } catch {}
+      } catch { }
     }
 
     file.aiClassification = classification;
@@ -2008,6 +2052,7 @@ app.post('/api/admin/ai/classify-all', requireAdmin, async (req, res) => {
   }
 
   writeFiles(files);
+  files.forEach((f) => sbSync.upsertFile(f));
 
   const log = addAuditLog({
     action: 'AI_BATCH_CLASSIFY',
